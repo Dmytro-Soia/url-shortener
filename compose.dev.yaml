@@ -1,0 +1,41 @@
+name: shortener-dev
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: ${DOCKERHUB_USER}/url-shortener:dev
+    env_file: .env.dev
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./app:/app            # bind mount : le code du PC est utilise directement (hot reload)
+    depends_on:
+      db:
+        condition: service_healthy   # MySQL met ~20 s a demarrer la 1re fois
+
+  db:
+    image: mysql:8.4
+    env_file: .env.dev
+    ports:
+      - "3306:3306"           # expose pour se connecter depuis le PC en dev
+    volumes:
+      - db-data-dev:/var/lib/mysql
+      - ./db/init-dev.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$${MYSQL_USER} -p$${MYSQL_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  adminer:
+    image: adminer:4
+    command: ["php", "-S", "0.0.0.0:8080", "-t", "/var/www/html"]   # ecoute en IPv4 (evite un bug si IPv6 est desactive)
+    ports:
+      - "8080:8080"           # interface web pour voir la base (systeme : MySQL, serveur : db)
+    depends_on:
+      - db
+
+volumes:
+  db-data-dev:

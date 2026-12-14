@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Raccourcisseur d'URL</h1>
+
+  <form action="{{ url_for('shorten') }}" method="post">
+    <label for="url">URL à raccourcir</label>
+    <div class="row">
+      <input id="url" name="url" type="url" placeholder="https://exemple.com/une/longue/adresse"
+             value="{{ url or '' }}" required>
+      <button type="submit">Raccourcir</button>
+    </div>
+  </form>
+
+  {% if error %}
+    <p class="message error">{{ error }}</p>
+  {% endif %}
+
+  {% if new %}
+    <p class="message success">
+      Lien créé : <a href="/{{ new }}" target="_blank">{{ host }}/{{ new }}</a>
+      <button type="button" class="copy" data-url="{{ request.host_url }}{{ new }}">Copier</button>
+    </p>
+  {% endif %}
+
+  <h2>Tous les liens ({{ links | length }})</h2>
+
+  {% if links %}
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Lien court</th>
+          <th>URL d'origine</th>
+          <th>Clics</th>
+          <th>Créé le</th>
+          <th></th>
+        </tr>
+        {% for code, url, clicks, created_at in links %}
+          <tr>
+            <td><a href="/{{ code }}" target="_blank">{{ host }}/{{ code }}</a></td>
+            <td class="url">{{ url }}</td>
+            <td class="clicks">{{ clicks }}</td>
+            <td>{{ created_at.strftime("%d.%m.%Y") }}</td>
+            <td><button type="button" class="copy" data-url="{{ request.host_url }}{{ code }}">Copier</button></td>
+          </tr>
+        {% endfor %}
+      </table>
+    </div>
+  {% else %}
+    <p>Aucun lien pour l'instant.</p>
+  {% endif %}
+{% endblock %}

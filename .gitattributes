@@ -1,0 +1,2 @@
+# Force des fins de ligne LF (important sous Windows pour les fichiers lus dans Linux)
+* text=auto eol=lf

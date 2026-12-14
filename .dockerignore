@@ -1,0 +1,13 @@
+.git
+.gitignore
+.gitattributes
+**/__pycache__
+**/*.pyc
+.env
+.env.*
+compose*.yaml
+Dockerfile*
+db/
+README*.md
+.vscode
+.idea

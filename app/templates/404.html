@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}Lien introuvable{% endblock %}
+
+{% block content %}
+  <h1>Lien introuvable</h1>
+  <p>Ce code ne correspond à aucun lien.</p>
+  <p><a href="{{ url_for('index') }}">Retour à l'accueil</a></p>
+{% endblock %}

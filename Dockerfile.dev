@@ -1,0 +1,15 @@
+# Image DEV : serveur Flask de developpement avec rechargement automatique
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY app/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Le code est copie, mais en dev il est remplace par un bind mount (voir compose.dev.yaml)
+COPY app/ .
+
+EXPOSE 5000
+
+# --debug : rechargement auto a chaque modification du code + pages d'erreur detaillees
+CMD ["flask", "--app", "app", "run", "--host=0.0.0.0", "--port=5000", "--debug"]

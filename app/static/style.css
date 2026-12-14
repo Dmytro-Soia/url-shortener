@@ -1,0 +1,79 @@
+html { background: #f4f5f7; color-scheme: light; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+  color: #222;
+  line-height: 1.5;
+}
+
+/* Bandeau d'environnement : rouge = DEV, vert = PROD */
+.banner {
+  margin: 0 0 24px;
+  padding: 8px 14px;
+  border-radius: 0 0 6px 6px;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+.dev  { background: #c0392b; }
+.prod { background: #27ae60; }
+
+/* Bloc blanc qui contient la page */
+main {
+  background: white;
+  border: 1px solid #e2e4e8;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+h1 { margin: 0 0 20px; font-size: 28px; }
+h2 { margin: 32px 0 12px; font-size: 20px; }
+
+a { color: #2c6fbb; }
+
+label { display: block; margin-bottom: 6px; font-weight: 600; }
+
+.row { display: flex; gap: 8px; }
+
+input[type=url] {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #b8bcc4;
+  border-radius: 5px;
+  font: inherit;
+}
+input[type=url]:focus {
+  outline: none;
+  border-color: #2c6fbb;
+  box-shadow: 0 0 0 3px rgba(44, 111, 187, 0.2);
+}
+
+button {
+  padding: 8px 14px;
+  border: 1px solid #b8bcc4;
+  border-radius: 5px;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { background: #f0f1f3; }
+form button { background: #2c6fbb; border-color: #2c6fbb; color: white; font-weight: 600; }
+form button:hover { background: #245c9c; }
+
+.message { padding: 10px 12px; margin: 16px 0 0; border-radius: 5px; }
+.error   { background: #fdecea; color: #a12a1f; border: 1px solid #f5c6c1; }
+.success { background: #eaf6ec; border: 1px solid #c3e6c9; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { padding: 10px 8px; border-bottom: 1px solid #e6e7ea; text-align: left; }
+th { color: #666; font-size: 13px; font-weight: 600; }
+tr:hover td { background: #fafbfc; }
+td.url { max-width: 280px; word-break: break-all; color: #555; }
+td.clicks { font-weight: 600; }
+
+td button, .message button { padding: 3px 10px; font-size: 13px; }
